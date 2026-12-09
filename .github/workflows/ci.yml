@@ -9,6 +9,9 @@ on:
 env:
   CARGO_TERM_COLOR: always
 
+permissions:
+  contents: read
+
 jobs:
   test-and-bench:
     name: Rust Stable + GCC C11 + WASM32 P2 Gate
