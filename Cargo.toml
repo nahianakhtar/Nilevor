@@ -1,0 +1,27 @@
+[package]
+name = "nilevor"
+version = "1.2.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["Nahian Akhtar"]
+license = "Apache-2.0"
+description = "Polyglot Rust Ring DAG Runtime for Deterministic Multi Agent Graphs"
+repository = "https://github.com/nahianakhtar/Nilevor"
+keywords = ["ffi", "systems", "dag", "telemetry", "quantiles"]
+categories = ["concurrency", "algorithms", "data-structures"]
+
+[lib]
+name = "nilevor"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "bench_runtime"
+path = "src/bin/bench_runtime.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
